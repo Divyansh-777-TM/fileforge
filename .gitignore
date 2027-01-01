@@ -1,0 +1,5 @@
+node_modules/
+test-output/
+__pycache__/
+.venv/
+.DS_Store

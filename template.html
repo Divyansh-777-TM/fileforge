@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src blob: data:; worker-src blob:; style-src 'unsafe-inline'; script-src 'sha256-HASH'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>FileForge — Batch image processor</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">ICONS</svg>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="38" viewBox="0 0 36 38" aria-hidden="true"><path d="M3 6 11 1h25l-6 10H14v19L3 37z" fill="#6743f7"/><path d="m3 6 11 5v19L3 37z" fill="#4624ce"/><path d="M14 15h14l-6 9h-8z" fill="#9877ff"/></svg>FileForge</div>
+<div class="tools"><span class="local">@shield Local processing</span><button class="bare" id="help">@help <span>How it works</span></button><button class="icon" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">@moon</button></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Batch image processor</h1><p>Convert, compress, resize and rename images in one go.</p></div>
+<div class="actions"><button id="workflows">@layers Workflows @down</button><button id="save">@bookmark Save workflow</button></div></div>
+<noscript>FileForge requires JavaScript to process images locally.</noscript>
+<div id="alert" role="alert" hidden></div>
+<div class="workspace">
+<section class="card files" id="files">
+<div class="row cap"><h2>Images <span id="count">0</span></h2>
+<button class="bare violet" id="samples">@photos Try sample images</button>
+<div class="actions" id="listActions" hidden><button class="bare" id="clear">Clear all</button><button id="add" class="mini">@plus Add images</button></div>
+</div>
+<input type="file" id="picker" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<div id="empty">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 250 172" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#d5c6ff"/><stop offset="1" stop-color="#ede6ff"/></linearGradient>
+<linearGradient id="peak" x2=".8" y2=".7"><stop stop-color="#9f7aff"/><stop offset="1" stop-color="#6242ef"/></linearGradient>
+<linearGradient id="badge" x2="0" y2="1"><stop stop-color="#8563ff"/><stop offset="1" stop-color="#5427eb"/></linearGradient>
+<clipPath id="clip"><rect x="70" y="35" width="112" height="86" rx="10"/></clipPath>
+</defs>
+<g fill="#aa94ff"><path d="M43 44q1 10 10 11-9 1-10 11-2-10-11-11 9-1 11-11M207 28q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M49 120q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/><circle cx="220" cy="87" r="3"/><circle cx="24" cy="97" r="2.4"/><circle cx="83" cy="16" r="2"/></g>
+<g class="stack">
+<rect x="57" y="34" width="126" height="101" rx="16" fill="#bdacff" stroke="#a893ff" transform="rotate(-16 120 85)"/>
+<rect x="69" y="31" width="124" height="100" rx="16" fill="#e6dbff" stroke="#c2aaff" transform="rotate(13 131 81)"/>
+<g transform="rotate(-5 126 78)">
+<rect x="62" y="27" width="128" height="102" rx="16" fill="white" stroke="#d9cfff"/>
+<g clip-path="url(#clip)"><rect x="70" y="35" width="112" height="86" fill="url(#sky)"/>
+<circle cx="149" cy="60" r="13" fill="#ffb56f"/>
+<path d="M65 116 126 86Q143 72 153 80L192 104V130H65Z" fill="#b094fc"/>
+<path d="M63 108 99 74Q106 67 114 74L171 125H63Z" fill="url(#peak)"/>
+<path d="M96 127 158 89Q166 84 174 89L192 102V128Z" fill="#5634de"/></g></g>
+<circle cx="177" cy="121" r="25" fill="url(#badge)" stroke="white" stroke-width="4"/>
+<path d="M177 132v-22m-9 9 9-9 9 9" stroke="white" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+</svg></div>
+<h3>Drop images here</h3><p>or select files from your device</p>
+<button class="primary choose" id="choose">@folder Choose images</button>
+<small>JPG, PNG, WebP <i></i> Up to 25 MB each</small>
+</div>
+<div id="queue" hidden></div>
+<div class="summary" id="summary" hidden></div>
+</section>
+<section class="card settings">
+<div class="row cap"><h2>Output settings</h2><button class="icon" id="reset" aria-label="Reset settings" title="Reset settings">@reset</button></div>
+<fieldset id="controls">
+<div class="option"><div class="label">Format</div>
+<div class="segments" id="formats" role="group" aria-label="Output format"><button data-format="keep">Original</button><button data-format="webp" aria-pressed="true">WebP</button><button data-format="jpeg">JPG</button><button data-format="png">PNG</button></div></div>
+<div class="option" id="qualityBlock"><div class="row"><label for="quality">Quality</label><output id="percentage" for="quality">82%</output></div>
+<input id="quality" type="range" value="82" min="1" max="100"><div class="row ends"><span>Smaller file</span><span>Better quality</span></div></div>
+<div class="option switch"><label for="resize">@resize Resize<input type="checkbox" id="resize" role="switch"></label>
+<div id="dimensions" class="extra" hidden><div class="pair"><label>Max width<input type="number" id="width" min="1" max="12000" value="1920"></label><label>Max height<input type="number" id="height" min="1" max="12000" value="1080"></label></div><small>Fits inside this box in pixels. Keeps proportions and never enlarges.</small></div></div>
+<div class="option switch"><label for="rename">@type Rename<input type="checkbox" id="rename" role="switch"></label>
+<div id="naming" class="extra" hidden><label>File prefix<input type="text" id="prefix" value="image" maxlength="60"></label><small id="example"></small></div></div>
+</fieldset>
+<div class="bottom"><p id="context"></p><button id="run" class="primary" disabled>@bolt Process images</button>
+<div id="progress" hidden><div class="row"><span id="activity" role="status"></span><button class="bare" id="cancel">Cancel</button></div><progress id="meter" value="0" max="100"></progress></div>
+<button id="zip" class="primary" hidden>@download Download ZIP</button></div>
+</section>
+</div>
+<div class="foot">@lock <span>Your images stay on this device. Nothing is uploaded.</span></div>
+<div class="sr" id="live" role="status"></div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button class="icon" id="close" aria-label="Close">@x</button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
