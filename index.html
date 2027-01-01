@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src blob: data:; worker-src blob:; style-src 'unsafe-inline'; script-src 'sha256-gxlJV0+MOt50tHU/pJ/fOsKkOJ6HQVzbh+SIohFw1H8='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src blob: data:; worker-src blob:; style-src 'unsafe-inline'; script-src 'sha256-Nus2Rk83cHwCGNAqWVaCMVV78YFnBNwHD5tY5Tz/Vzo='">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>FileForge — Batch image processor</title>
@@ -50,7 +50,12 @@ input[role=switch]{cursor:pointer;appearance:none;width:38px;height:22px;margin:
 input[role=switch]:checked{background:#6741f7}input[role=switch]:before{content:"";display:block;background:white;width:16px;height:16px;box-shadow:0 1px 3px #20233130;border-radius:50%;transition:transform .16s}
 input[role=switch]:checked:before{transform:translateX(16px)}.extra{padding:0 0 17px}.extra small{display:block;margin-top:7px;overflow-wrap:anywhere}
 .pair{display:flex;gap:12px}.extra label{font-size:13px;display:block}
+.size-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.size-presets button{min-height:32px;padding:0 4px;font-size:12px;font-weight:600;border-radius:8px;box-shadow:none;background:var(--bg);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.size-presets [aria-pressed=true]{color:var(--purple);background:var(--pale);border-color:var(--dash)}
 input[type=text],input[type=number]{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);margin-top:5px;background:var(--bg);font-size:14px;font-weight:400}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .bottom{margin-top:auto;padding-top:15px}.bottom>.primary{width:100%;height:48px}
 #context:not(:empty){font-size:13px;margin-bottom:10px}.foot{justify-content:center;margin:22px 0 36px;gap:7px;font-size:13px;color:var(--muted)}.foot .i{height:15px;width:15px}
 #queue{max-height:510px;overflow:auto;flex:1} .item{gap:12px;border-top:1px solid var(--line);padding:15px 0}
@@ -126,7 +131,7 @@ dialog.preview{max-width:min(94vw,840px)}.preview img{width:100%;height:min(54vh
 <div class="option" id="qualityBlock"><div class="row"><label for="quality">Quality</label><output id="percentage" for="quality">82%</output></div>
 <input id="quality" type="range" value="82" min="1" max="100"><div class="row ends"><span>Smaller file</span><span>Better quality</span></div></div>
 <div class="option switch"><label for="resize"><svg class="i" aria-hidden="true"><use href="#i-resize"></use></svg> Resize<input type="checkbox" id="resize" role="switch"></label>
-<div id="dimensions" class="extra" hidden><div class="pair"><label>Max width<input type="number" id="width" min="1" max="12000" value="1920"></label><label>Max height<input type="number" id="height" min="1" max="12000" value="1080"></label></div><small>Fits inside this box in pixels. Keeps proportions and never enlarges.</small></div></div>
+<div id="dimensions" class="extra" hidden><div class="size-presets" id="sizePresets" role="group" aria-label="Common sizes"><button type="button" data-size="3840x2160" title="4K (3840 × 2160)">3840×2160</button><button type="button" data-size="1920x1080" title="Full HD (1920 × 1080)">1920×1080</button><button type="button" data-size="1280x720" title="HD (1280 × 720)">1280×720</button><button type="button" data-size="1080x1080" title="Square (1080 × 1080)">1080×1080</button><button type="button" data-size="1080x1920" title="Vertical / Story (1080 × 1920)">1080×1920</button><button type="button" data-size="800x800" title="Web / Small (800 × 800)">800×800</button></div><div class="pair"><label>Max width<input type="number" id="width" inputmode="numeric" min="1" max="12000" value="1920"></label><label>Max height<input type="number" id="height" inputmode="numeric" min="1" max="12000" value="1080"></label></div><small>Fits inside this box in pixels. Keeps proportions and never enlarges.</small></div></div>
 <div class="option switch"><label for="rename"><svg class="i" aria-hidden="true"><use href="#i-type"></use></svg> Rename<input type="checkbox" id="rename" role="switch"></label>
 <div id="naming" class="extra" hidden><label>File prefix<input type="text" id="prefix" value="image" maxlength="60"></label><small id="example"></small></div></div>
 </fieldset>
@@ -275,6 +280,7 @@ const $=id=>document.getElementById(id);
 const defaults={format:'webp',quality:82,resize:false,width:1920,height:1080,rename:false,prefix:'image'};
 let format='webp',items=[],busy=false,cancelled=false,worker,stopTask,zipBlob,noticeTimer,previewUrl;
 const formats=[...document.querySelectorAll('[data-format]')];
+const sizePresets=[...document.querySelectorAll('[data-size]')];
 const el=(tag,text,cls)=>{const v=document.createElement(tag);if(text!==undefined)v.textContent=text;if(cls)v.className=cls;return v};
 function symbol(id){
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
@@ -327,6 +333,8 @@ function validate(s){
 function showOptions(){
   const s=options();
   for(const b of formats)b.setAttribute('aria-pressed',String(b.dataset.format===format));
+  const curSize=s.width+'x'+s.height;
+  for(const b of sizePresets)b.setAttribute('aria-pressed',String(b.dataset.size===curSize));
   $('percentage').textContent=s.quality+'%';$('quality').style.setProperty('--fill',(s.quality-1)/99*100+'%');
   $('qualityBlock').hidden=format==='png';$('dimensions').hidden=!s.resize;$('naming').hidden=!s.rename;
   $('example').textContent=safe(s.prefix)+'-001.'+ext(format==='keep'?'jpg':format)+', …';
@@ -344,6 +352,7 @@ function setOptions(s){
   invalidate();
 }
 formats.forEach(b=>b.onclick=()=>{format=b.dataset.format;invalidate()});
+sizePresets.forEach(b=>b.onclick=()=>{const [w,h]=b.dataset.size.split('x');$('width').value=w;$('height').value=h;invalidate()});
 $('controls').oninput=invalidate;$('reset').onclick=()=>{setOptions(defaults);toast('Output settings reset')};
 function download(blob,name){
   const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
