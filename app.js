@@ -2,6 +2,7 @@ const $=id=>document.getElementById(id);
 const defaults={format:'webp',quality:82,resize:false,width:1920,height:1080,rename:false,prefix:'image'};
 let format='webp',items=[],busy=false,cancelled=false,worker,stopTask,zipBlob,noticeTimer,previewUrl;
 const formats=[...document.querySelectorAll('[data-format]')];
+const sizePresets=[...document.querySelectorAll('[data-size]')];
 const el=(tag,text,cls)=>{const v=document.createElement(tag);if(text!==undefined)v.textContent=text;if(cls)v.className=cls;return v};
 function symbol(id){
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
@@ -54,6 +55,8 @@ function validate(s){
 function showOptions(){
   const s=options();
   for(const b of formats)b.setAttribute('aria-pressed',String(b.dataset.format===format));
+  const curSize=s.width+'x'+s.height;
+  for(const b of sizePresets)b.setAttribute('aria-pressed',String(b.dataset.size===curSize));
   $('percentage').textContent=s.quality+'%';$('quality').style.setProperty('--fill',(s.quality-1)/99*100+'%');
   $('qualityBlock').hidden=format==='png';$('dimensions').hidden=!s.resize;$('naming').hidden=!s.rename;
   $('example').textContent=safe(s.prefix)+'-001.'+ext(format==='keep'?'jpg':format)+', …';
@@ -71,6 +74,7 @@ function setOptions(s){
   invalidate();
 }
 formats.forEach(b=>b.onclick=()=>{format=b.dataset.format;invalidate()});
+sizePresets.forEach(b=>b.onclick=()=>{const [w,h]=b.dataset.size.split('x');$('width').value=w;$('height').value=h;invalidate()});
 $('controls').oninput=invalidate;$('reset').onclick=()=>{setOptions(defaults);toast('Output settings reset')};
 function download(blob,name){
   const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();

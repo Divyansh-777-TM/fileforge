@@ -42,7 +42,12 @@ input[role=switch]{cursor:pointer;appearance:none;width:38px;height:22px;margin:
 input[role=switch]:checked{background:#6741f7}input[role=switch]:before{content:"";display:block;background:white;width:16px;height:16px;box-shadow:0 1px 3px #20233130;border-radius:50%;transition:transform .16s}
 input[role=switch]:checked:before{transform:translateX(16px)}.extra{padding:0 0 17px}.extra small{display:block;margin-top:7px;overflow-wrap:anywhere}
 .pair{display:flex;gap:12px}.extra label{font-size:13px;display:block}
+.size-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.size-presets button{min-height:32px;padding:0 4px;font-size:12px;font-weight:600;border-radius:8px;box-shadow:none;background:var(--bg);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.size-presets [aria-pressed=true]{color:var(--purple);background:var(--pale);border-color:var(--dash)}
 input[type=text],input[type=number]{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);margin-top:5px;background:var(--bg);font-size:14px;font-weight:400}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .bottom{margin-top:auto;padding-top:15px}.bottom>.primary{width:100%;height:48px}
 #context:not(:empty){font-size:13px;margin-bottom:10px}.foot{justify-content:center;margin:22px 0 36px;gap:7px;font-size:13px;color:var(--muted)}.foot .i{height:15px;width:15px}
 #queue{max-height:510px;overflow:auto;flex:1} .item{gap:12px;border-top:1px solid var(--line);padding:15px 0}
