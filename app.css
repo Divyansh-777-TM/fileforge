@@ -34,6 +34,12 @@ h3{font-size:23px;letter-spacing:-.65px}#empty p{margin:4px 0 21px}
 fieldset{margin:0;padding:0;min-width:0;border:0}.option{padding:19px 0 0}.label,label{font-size:14px;font-weight:600}.segments{gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:11px;margin-top:10px}
 .segments button{border:1px solid transparent;flex:1;background:none;box-shadow:none;color:var(--muted);min-height:34px;font-size:13px;padding:0 5px;border-radius:7px}
 .segments [aria-pressed=true]{color:var(--purple);background:var(--panel);border-color:var(--dash);box-shadow:0 1px 4px #5228d615}
+.segments [data-tip]{position:relative}
+.segments [data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(4px);width:max-content;max-width:210px;padding:7px 10px;border-radius:8px;background:var(--ink);color:var(--panel);font-size:12px;font-weight:500;line-height:1.35;text-align:center;box-shadow:0 6px 18px #14113933;pointer-events:none;opacity:0;transition:opacity .12s,transform .12s;z-index:5}
+.segments [data-tip]:first-child::after{left:0;transform:translateY(4px);text-align:left}
+.segments [data-tip]:last-child::after{left:auto;right:0;transform:translateY(4px);text-align:right}
+.segments [data-tip]:hover::after,.segments [data-tip]:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.segments [data-tip]:first-child:hover::after,.segments [data-tip]:first-child:focus-visible::after,.segments [data-tip]:last-child:hover::after,.segments [data-tip]:last-child:focus-visible::after{transform:translateY(0)}
 #percentage{background:var(--pale);border-radius:6px;color:var(--purple);font-weight:650;font-size:13px;padding:3px 9px}
 input{accent-color:var(--purple)}input[type=range]{display:block;appearance:none;width:100%;border-radius:99px;cursor:pointer;margin:19px 0 12px;background:linear-gradient(to right,var(--purple) var(--fill),var(--track) var(--fill));height:6px}
 input[type=range]::-webkit-slider-thumb{appearance:none;background:#6940f8;border:3px solid white;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px #633bf046,0 2px 5px #35258040}
