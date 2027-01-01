@@ -24,6 +24,7 @@ svg.i{height:18px;width:18px;flex:none}.tools .icon{background:var(--bg);border:
 .intro{margin:44px 0 28px;gap:20px}.actions{gap:12px}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3vw,37px);line-height:1.22;letter-spacing:-1.35px;font-weight:700}
 .intro p{margin-top:7px;font-size:16px}p,small,.ends{color:var(--muted)}
+.trust{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 12px;border-radius:999px;background:var(--mint);color:var(--green);font-size:13px;font-weight:600}.trust .i{width:15px;height:15px}
 #workflows svg:last-child{width:15px;margin-left:4px}#save{color:var(--purple);border-color:var(--dash)}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px;align-items:start}
 .card{border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:0 24px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
@@ -82,7 +83,7 @@ dialog.preview{max-width:min(94vw,840px)}.preview img{width:100%;height:min(54vh
 <div class="tools"><span class="local"><svg class="i" aria-hidden="true"><use href="#i-shield"></use></svg> Local processing</span><button class="bare" id="help"><svg class="i" aria-hidden="true"><use href="#i-help"></use></svg> <span>How it works</span></button><button class="icon" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="i" aria-hidden="true"><use href="#i-moon"></use></svg></button></div>
 </div></header>
 <main class="wrap">
-<div class="intro"><div><h1>Batch image processor</h1><p>Convert, compress, resize and rename images in one go.</p></div>
+<div class="intro"><div><h1>Batch image processor</h1><p>Convert, compress, resize and rename images in one go.</p><div class="trust"><svg class="i" aria-hidden="true"><use href="#i-lock"></use></svg> <span>Your images stay on this device. Nothing is uploaded.</span></div></div>
 <div class="actions"><button id="workflows"><svg class="i" aria-hidden="true"><use href="#i-layers"></use></svg> Workflows <svg class="i" aria-hidden="true"><use href="#i-down"></use></svg></button><button id="save"><svg class="i" aria-hidden="true"><use href="#i-bookmark"></use></svg> Save workflow</button></div></div>
 <noscript>FileForge requires JavaScript to process images locally.</noscript>
 <div id="alert" role="alert" hidden></div>
@@ -140,7 +141,7 @@ dialog.preview{max-width:min(94vw,840px)}.preview img{width:100%;height:min(54vh
 <button id="zip" class="primary" hidden><svg class="i" aria-hidden="true"><use href="#i-download"></use></svg> Download ZIP</button></div>
 </section>
 </div>
-<div class="foot"><svg class="i" aria-hidden="true"><use href="#i-lock"></use></svg> <span>Your images stay on this device. Nothing is uploaded.</span></div>
+<div class="foot"></div>
 <div class="sr" id="live" role="status"></div>
 </main>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button class="icon" id="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"></use></svg></button></div><div id="body"></div></dialog>

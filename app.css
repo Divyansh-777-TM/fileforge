@@ -16,6 +16,7 @@ svg.i{height:18px;width:18px;flex:none}.tools .icon{background:var(--bg);border:
 .intro{margin:44px 0 28px;gap:20px}.actions{gap:12px}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3vw,37px);line-height:1.22;letter-spacing:-1.35px;font-weight:700}
 .intro p{margin-top:7px;font-size:16px}p,small,.ends{color:var(--muted)}
+.trust{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 12px;border-radius:999px;background:var(--mint);color:var(--green);font-size:13px;font-weight:600}.trust .i{width:15px;height:15px}
 #workflows svg:last-child{width:15px;margin-left:4px}#save{color:var(--purple);border-color:var(--dash)}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px;align-items:start}
 .card{border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:0 24px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
