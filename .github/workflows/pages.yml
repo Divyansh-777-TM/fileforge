@@ -44,7 +44,7 @@ jobs:
           cp index.html public/
       - name: Package GitHub Pages artifact
         if: github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
@@ -66,4 +66,4 @@ jobs:
     steps:
       - name: Deploy the tested build
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
